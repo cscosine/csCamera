@@ -11,15 +11,15 @@ namespace csCamera {
 
 template <class T>
 Camera<T>::Camera()
-    : m_fx(-1), m_fy(-1), m_cx(-1), m_cy(-1), m_w(-1), m_h(-1), m_K(Eigen::Matrix<T, 3, 3>::Zero()),
-      m_invK(Eigen::Matrix<T, 3, 3>::Zero()) {
+    : m_fx(-1), m_fy(-1), m_cx(-1), m_cy(-1), m_K(Eigen::Matrix<T, 3, 3>::Zero()),
+      m_invK(Eigen::Matrix<T, 3, 3>::Zero()), m_w(-1), m_h(-1) {
   init();
 }
 
 template <class T>
 Camera<T>::Camera(T fx, T fy, T cx, T cy, int w, int h)
-    : m_fx(fx), m_fy(fy), m_cx(cx), m_cy(cy), m_w(w), m_h(h), m_K(Eigen::Matrix<T, 3, 3>::Zero()),
-      m_invK(Eigen::Matrix<T, 3, 3>::Zero()) {
+    : m_fx(fx), m_fy(fy), m_cx(cx), m_cy(cy), m_K(Eigen::Matrix<T, 3, 3>::Zero()),
+      m_invK(Eigen::Matrix<T, 3, 3>::Zero()), m_w(w), m_h(h) {
   init();
 }
 
