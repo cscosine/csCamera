@@ -2,7 +2,7 @@
 
 The changes of each csCamera release that matter to the code using it. csCamera is released with csfoundation.
 
-## v0.1.2 (unreleased)
+## v0.1.2 (2026-11-30)
 
 - **Fixed: `CameraDistortionModel::distort_jacobians`, the derivative with respect to the point** (both overloads).
   The derivatives of r⁴ and r⁶ were wrong (`4x³` for `4x·r²`, `6x⁵` / `4y⁵` for `6x·r⁴` / `6y·r⁴`): with a non-zero
