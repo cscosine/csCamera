@@ -16,13 +16,13 @@ TEST_CASE("CameraDistortionModel", "[CameraDistortionModel]") {
     Eigen::Matrix2d d_out_d_source_22, d_out_d_p1p2_22;
     Eigen::Matrix<double, 2, 3> d_out_d_k1k2k3_23, d_out_d_k4k5k6_23;
     Eigen::Matrix<double, 2, 4> d_out_d_s1xs2xs3ys4y_24;
-    auto dist2 = cdm.distort_jacobians(Eigen::Vector2d::Random(), d_out_d_source_22, d_out_d_k1k2k3_23,
-                                       d_out_d_k4k5k6_23, d_out_d_p1p2_22, d_out_d_s1xs2xs3ys4y_24);
-    auto dist3 = cdm.distort_jacobians(Eigen::Vector2d::Random(), d_out_d_source_22);
+    [[maybe_unused]] auto dist2 = cdm.distort_jacobians(Eigen::Vector2d::Random(), d_out_d_source_22, d_out_d_k1k2k3_23,
+                                                        d_out_d_k4k5k6_23, d_out_d_p1p2_22, d_out_d_s1xs2xs3ys4y_24);
+    [[maybe_unused]] auto dist3 = cdm.distort_jacobians(Eigen::Vector2d::Random(), d_out_d_source_22);
 
     auto undist = cdm.undistort(dist);
 
-    auto undist1 = cdm.undistortSinglePoint(Eigen::Vector2d::Random());
+    [[maybe_unused]] auto undist1 = cdm.undistortSinglePoint(Eigen::Vector2d::Random());
   }
   {
     auto dist = cdm.distort(Eigen::Matrix<double, 2, 10>::Random(2, 10));

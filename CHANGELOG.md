@@ -2,6 +2,13 @@
 
 The changes of each csCamera release that matter to the code using it. csCamera is released with csfoundation.
 
+## v0.2.0 (unreleased)
+
+- **Changed, needs csCMake 1.3.0: the configurations `Paranoid`, `Coverage` and `Sanitize` of csCMake.** `Paranoid` is
+  csCMake's (no longer a custom configuration of csCamera): its packages link the Paranoid builds of their
+  dependencies. `Coverage` and `Sanitize` are new (never released: the quality checks). What to change in a project
+  using csCamera: move to csCMake 1.3.0 (see its CHANGELOG).
+
 ## v0.1.2 (2026-11-30)
 
 - **Fixed: `CameraDistortionModel::distort_jacobians`, the derivative with respect to the point** (both overloads).
