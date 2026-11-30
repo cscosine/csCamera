@@ -28,7 +28,7 @@ template <class T> std::string CameraDistortionModel<T>::toString() const {
   ss << "  k1: " << m_k1 << ", k2: " << m_k2 << ", k3: " << m_k3 << std::endl;
   ss << "  k4: " << m_k4 << ", k5: " << m_k5 << ", k6: " << m_k6 << std::endl;
   ss << "  p1: " << m_p1 << ", p2: " << m_p2 << std::endl;
-  ss << "  s1x: " << m_s1x << ", s2x: " << m_s2x << ", s3x: " << m_s3y << ", s4y: " << m_s4y << std::endl;
+  ss << "  s1x: " << m_s1x << ", s2x: " << m_s2x << ", s3y: " << m_s3y << ", s4y: " << m_s4y << std::endl;
 
   return ss.str();
 }

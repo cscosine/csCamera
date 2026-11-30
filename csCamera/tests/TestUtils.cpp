@@ -125,3 +125,37 @@ TEMPLATE_TEST_CASE("Utils", "[Utils::points3D_to_z1]", float, double) {
     }
   }
 }
+
+TEST_CASE("Utils jacobians match finite differences", "[Utils]") {
+  const double h = 1e-6;
+  const double tol = 1e-6;
+  const double epsilon = 0.8;
+
+  for (int i = 0; i < 100; i++) {
+    Eigen::Vector3d in = Eigen::Vector3d::Random();
+    in.z() = 1.0 + std::abs(in.z()); // in front of the camera, away from z = 0
+
+    Eigen::Matrix<double, 2, 3> d_z1_d_in, numeric_d_z1_d_in;
+    Eigen::Matrix<double, 2, 3> d_mei_d_in, d_mei_only_d_in, numeric_d_mei_d_in;
+    Eigen::Vector2d d_mei_d_epsilon;
+    csCamera::Utils::points3D_to_z1_jacob(in, d_z1_d_in);
+    csCamera::Utils::unitSpherePoint_to_z1_mei_jacob(in, epsilon, d_mei_d_in, d_mei_d_epsilon);
+    csCamera::Utils::unitSpherePoint_to_z1_mei_jacob(in, epsilon, d_mei_only_d_in);
+
+    const auto z1 = [](const Eigen::Vector3d &p) { return Eigen::Vector2d(csCamera::Utils::points3D_to_z1(p)); };
+    const auto mei = [](const Eigen::Vector3d &p, double e) {
+      return Eigen::Vector2d(csCamera::Utils::unitSpherePoint_to_z1_mei(p, e));
+    };
+    for (int c = 0; c < 3; c++) {
+      const Eigen::Vector3d step = Eigen::Vector3d::Unit(c) * h;
+      numeric_d_z1_d_in.col(c) = (z1(in + step) - z1(in - step)) / (2 * h);
+      numeric_d_mei_d_in.col(c) = (mei(in + step, epsilon) - mei(in - step, epsilon)) / (2 * h);
+    }
+    const Eigen::Vector2d numeric_d_mei_d_epsilon = (mei(in, epsilon + h) - mei(in, epsilon - h)) / (2 * h);
+
+    REQUIRE((d_z1_d_in - numeric_d_z1_d_in).cwiseAbs().maxCoeff() <= tol);
+    REQUIRE((d_mei_d_in - numeric_d_mei_d_in).cwiseAbs().maxCoeff() <= tol);
+    REQUIRE((d_mei_only_d_in - numeric_d_mei_d_in).cwiseAbs().maxCoeff() <= tol);
+    REQUIRE((d_mei_d_epsilon - numeric_d_mei_d_epsilon).cwiseAbs().maxCoeff() <= tol);
+  }
+}

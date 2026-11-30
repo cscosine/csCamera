@@ -40,6 +40,9 @@ reprojection errors) and csoptimization (csNelson BA samples, csBlockMatrix).
 
 ### 2.2 Verified defects
 
+Fixed in csCamera 0.1.2 ([CHANGELOG.md](../CHANGELOG.md)): 1, 2, the `Vector2d` return of 6, and the Jacobian
+part of 8 (every Jacobian is checked against finite differences). The others are open.
+
 1. **Distortion Jacobian w.r.t. the point is wrong** whenever k2, k3, k5, k6,
    s2 or s4 are non-zero. The code uses `d(r⁴)/dx = 4x³` and `d(r⁶)/dx = 6x⁵`
    (and `4y⁵` for y), instead of `4·r²·x` and `6·r⁴·x`. Measured against
@@ -257,7 +260,8 @@ Per model, float32 and float64:
 
 ## 7. Proposed roadmap
 
-**Phase 0: Fix and test.** Correct the distortion Jacobian (§2.2-1) and pinhole
+**Phase 0: Fix and test** (0.1.2: the Jacobian, ξ and the Jacobian tests; open: the round-trip tests and the
+validity flags). Correct the distortion Jacobian (§2.2-1) and pinhole
 ξ (§2.2-2); add Jacobian finite-difference tests and round-trip tests; add
 validity flags to existing projections. Notify csSkiTracker and csoptimization
 users, because calibration/BA results computed with the old Jacobian may change.

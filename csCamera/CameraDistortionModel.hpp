@@ -7,6 +7,8 @@ namespace csCamera {
 
 template <class T> class CameraDistortionModel {
 public:
+  // OpenCV's model (radial k1..k6, tangential p1 p2, thin prism s1..s4); the order of the arguments is not the order
+  // of OpenCV's coefficient vector (k1, k2, p1, p2, k3, k4, k5, k6, s1, s2, s3, s4)
   CameraDistortionModel(T k1, T k2, T k3, T p1, T p2, T k4 = 0, T k5 = 0, T k6 = 0, T s1x = 0, T s2x = 0, T s3y = 0,
                         T s4y = 0);
   CameraDistortionModel();

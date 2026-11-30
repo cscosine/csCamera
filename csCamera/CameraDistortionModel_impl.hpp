@@ -67,20 +67,14 @@ Eigen::Matrix<T, 2, 1> CameraDistortionModel<T>::distort_jacobians(
   T x2 = x * x;
   T y2 = y * y;
 
-  T x3 = x2 * x;
-  T y3 = y2 * y;
-
-  T x5 = x2 * x3;
-  T y5 = y2 * y3;
-
   T r2 = x2 + y2;
   Eigen::Matrix<T, 1, 2> d_r2_d_xy(2 * x, 2 * y);
 
   T r4 = r2 * r2;
-  Eigen::Matrix<T, 1, 2> d_r4_d_xy(4 * x3, 4 * y3);
+  Eigen::Matrix<T, 1, 2> d_r4_d_xy = 2 * r2 * d_r2_d_xy;
 
   T r6 = r4 * r2;
-  Eigen::Matrix<T, 1, 2> d_r6_d_xy(6 * x5, 4 * y5);
+  Eigen::Matrix<T, 1, 2> d_r6_d_xy = 3 * r4 * d_r2_d_xy;
 
   T a1 = 2 * x * y;
   Eigen::Matrix<T, 1, 2> d_a1_d_xy(2 * y, 2 * x);
@@ -149,20 +143,14 @@ Eigen::Matrix<T, 2, 1> CameraDistortionModel<T>::distort_jacobians(const Eigen::
   T x2 = x * x;
   T y2 = y * y;
 
-  T x3 = x2 * x;
-  T y3 = y2 * y;
-
-  T x5 = x2 * x3;
-  T y5 = y2 * y3;
-
   T r2 = x2 + y2;
   Eigen::Matrix<T, 1, 2> d_r2_d_xy(2 * x, 2 * y);
 
   T r4 = r2 * r2;
-  Eigen::Matrix<T, 1, 2> d_r4_d_xy(4 * x3, 4 * y3);
+  Eigen::Matrix<T, 1, 2> d_r4_d_xy = 2 * r2 * d_r2_d_xy;
 
   T r6 = r4 * r2;
-  Eigen::Matrix<T, 1, 2> d_r6_d_xy(6 * x5, 4 * y5);
+  Eigen::Matrix<T, 1, 2> d_r6_d_xy = 3 * r4 * d_r2_d_xy;
 
   T a1 = 2 * x * y;
   Eigen::Matrix<T, 1, 2> d_a1_d_xy(2 * y, 2 * x);

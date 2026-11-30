@@ -66,7 +66,8 @@ public:
   int w() const { return m_w; }
   int h() const { return m_h; }
 
-  virtual T epsilon() const { return 1.0; }
+  // the parameter xi of the unified (Mei) model: 0 for the pinhole camera
+  virtual T epsilon() const { return 0; }
 
   Eigen::Vector2i size() const { return Eigen::Vector2i(m_w, m_h); }
 

@@ -83,7 +83,7 @@ Eigen::Matrix<T, 2, 1> Camera<T>::pointsZ1_to_image_jacobian(const Eigen::Matrix
     assert(d_out_d_in.rows() == 2 && d_out_d_in.cols() == 2);
   }
 
-  Eigen::Vector2d ret(source.x() * this->fx() + this->cx(), source.y() * this->fy() + this->cy());
+  Eigen::Matrix<T, 2, 1> ret(source.x() * this->fx() + this->cx(), source.y() * this->fy() + this->cy());
 
   d_out_d_in = Eigen::Matrix<T, 2, 1>(this->fx(), this->fy()).asDiagonal();
 
