@@ -2,6 +2,11 @@
 
 The changes of each csCamera release that matter to the code using it. csCamera is released with csfoundation.
 
+## Unreleased (0.2.1)
+
+- **Changed, needs csCMake 1.4.0**: the preset layout `src`, csCMake beside csCamera in `<workspace>/src/csCMake`. No
+  change in the API.
+
 ## v0.2.0 (2026-12-01)
 
 - **Changed, needs csCMake 1.3.0: the configurations `Paranoid`, `Coverage` and `Sanitize` of csCMake.** `Paranoid` is
